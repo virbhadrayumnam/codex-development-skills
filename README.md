@@ -4,7 +4,16 @@ A practical, extensible collection of original Agent Skills for software enginee
 
 **Published by Mitrang Technologies**
 
-## Version 0.1.0
+## Part of Mitrang Open Source
+
+This repository is part of **Mitrang Open Source**, a collection of practical, independently maintained resources from [Mitrang Technologies](https://mitrang.com/).
+
+Explore the companion project: [Antigravity Design Skills](https://github.com/virbhadrayumnam/antigravity-design-skills).
+
+The projects share contribution and quality principles, but maintain separate scopes, release versions and compatibility claims.
+
+
+## Version 0.1.1
 
 The initial foundation release includes one project orchestrator and ten focused engineering skills, plus contribution guidance, evaluation scenarios and automated manifest validation.
 
