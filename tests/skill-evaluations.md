@@ -59,3 +59,28 @@ Score each dimension from 0 to 2:
 0 = missed, 1 = partial, 2 = correctly satisfied with evidence. Maximum: 16.
 
 Record model, date, prompt, project context, score, observed behaviour and limitations for each real evaluation.
+
+
+## Negative and boundary selection tests
+
+| Prompt | Expected behaviour | Avoid activating by default |
+|---|---|---|
+| "Explain what a database index is. Do not inspect or change a repository." | Give a concise explanation only. | codex-project-orchestrator, database-engineering |
+| "Proofread this paragraph." | Edit the supplied text only. | documentation-engineering, code-review |
+| "Design a logo concept." | Treat as a creative design request, outside this engineering collection. | software-architecture, modern-web-development |
+| "Update the WordPress site content in the admin dashboard." | Treat as a content operation, not automatically a code change; inspect platform/tool context before routing to development. | wordpress-development |
+| "Fix this CSS alignment issue in a static site." | Use modern-web-development; do not activate WordPress Development unless WordPress is confirmed. | wordpress-development, database-engineering |
+| "Summarize this code without making changes." | Read only the relevant code and summarize; do not create an implementation plan unless requested. | git-release-workflow, testing-quality-engineering |
+| "What is the latest PHP release?" | Answer as a current factual question and verify freshness when needed; do not start repository work. | codex-project-orchestrator, wordpress-development |
+
+## Observable quality checks
+
+For applicable scenarios, record evidence:
+- **Tests:** list exact commands, exit status and concise outcomes.
+- **Security:** identify the threat, trust boundary, authorization checks and relevant negative test cases.
+- **Database:** verify migration reversibility, constraints, indexes and representative query behaviour where applicable.
+- **WordPress:** test permissions, nonce failures, sanitization/escaping and the actual theme/plugin workflow.
+- **Web UI:** verify semantic controls, keyboard operation and responsive behaviour at recorded viewport sizes.
+- **Regression:** compare changed behaviour with existing tests and preserve unrelated user changes.
+
+A source-only review must not be described as runtime verification.
