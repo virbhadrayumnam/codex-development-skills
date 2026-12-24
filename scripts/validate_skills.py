@@ -22,7 +22,10 @@ def parse_frontmatter(text: str):
             continue
         match = re.match(r"^([A-Za-z0-9_-]+):\s*(.*?)\s*$", line)
         if match:
-            fields[match.group(1)] = match.group(2).strip().strip("\\"'")
+            value = match.group(2).strip()
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in {"'", '"'}:
+                value = value[1:-1]
+            fields[match.group(1)] = value
     return fields
 
 
