@@ -45,9 +45,15 @@ The collection is designed to be stack-aware rather than framework-prescriptive.
 | [Security Engineering](.agents/skills/security-engineering/SKILL.md) | Applies secure coding practices and threat-aware review. |
 | [Documentation Engineering](.agents/skills/documentation-engineering/SKILL.md) | Produces useful developer, API and operational documentation. |
 
+## Skill precedence and composition
+
+The project orchestrator selects the smallest useful set of skills. Use the [skill precedence guide](.agents/skills/codex-project-orchestrator/references/skill-precedence.md) when multiple specialists apply.
+
+Project instructions and existing architecture remain authoritative. Platform-specific skills own their platform conventions; task specialists own the requested outcome; security and testing guidance apply where relevant. WordPress Development is an opt-in platform skill, not a default for general software work.
+
 ## Installation
 
-Clone this repository or copy the skill directories into your project.
+Clone this repository or copy the skill directories into your project. For repeatable team use, pin a Git tag or commit and use the selected-skill installer.
 
 Repository-level installation:
 
@@ -70,6 +76,20 @@ your-project/
 ```
 
 Personal installation uses `~/.agents/skills/`. Copy only the skill folders you need. Keep project-specific instructions in applicable `AGENTS.md` files.
+
+### Repeatable installation and updates
+
+Check out this repository at an exact release tag or commit, then install selected skills:
+
+```bash
+git clone https://github.com/virbhadrayumnam/codex-development-skills.git
+cd codex-development-skills
+git checkout <release-tag-or-commit>
+python scripts/install_skills.py --source . --dest ../your-project --project-root \
+  --skills codex-project-orchestrator wordpress-development code-review
+```
+
+List available skills with `python scripts/install_skills.py --source . --dest . --list`. The installer copies selected folders and references, refuses to overwrite existing skill folders, and reports the checked-out source revision. Pin the checkout yourself and record the tag or commit in your project documentation.
 
 Invoke a skill explicitly in Codex using its name, for example:
 
