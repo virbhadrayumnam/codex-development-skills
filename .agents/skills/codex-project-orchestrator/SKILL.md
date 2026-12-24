@@ -43,7 +43,7 @@ Use specialist skills only when relevant:
 - `security-engineering`: threat-sensitive code, input handling, authorization, secrets and dependency risk.
 - `documentation-engineering`: README files, API references, setup guides and operational instructions.
 
-These are routing suggestions. Do not claim a skill is installed unless it exists in the active skill environment.
+These are routing suggestions. Do not claim a skill is installed unless it exists in the active skill environment. `wordpress-development` is an opt-in platform adapter: activate it only when the project is confirmed to be WordPress or the request explicitly concerns WordPress code and APIs. For overlapping skills, follow [`references/skill-precedence.md`](references/skill-precedence.md). Project instructions and existing architecture remain authoritative; platform skills own platform conventions, task specialists own the requested outcome, and security/testing guidance adds cross-cutting checks only where relevant.
 
 ## 4. Implement safely
 
